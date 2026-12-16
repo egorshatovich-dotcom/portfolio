@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Портфолио — дизайн презентаций</title>
+  <meta name="description" content="Портфолио дизайнера презентаций: питч-деки, презентации продуктов, защита проектов и коммерческие предложения.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <a class="logo" href="#top" aria-label="В начало">
+    <span class="logo-mark" id="logoMark">ВИ</span>
+    <span class="logo-text" id="logoName">Ваше имя</span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#works">Работы</a>
+    <a href="#services">Услуги</a>
+    <a href="#about">Обо мне</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+  <a class="btn btn-small btn-dark" id="headerCta" href="#contact">Обсудить проект</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span><span id="heroBadge">Портфолио · дизайн презентаций</span></span>
+      <h1><span id="heroName">Ваше имя</span><br><em id="heroRole">дизайнер презентаций</em></h1>
+      <p class="lead" id="heroTagline"></p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="#works">Смотреть работы</a>
+        <a class="btn btn-ghost" id="heroTelegram" href="#" target="_blank" rel="noopener">Написать в Telegram</a>
+      </div>
+      <dl class="stats" id="stats"></dl>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-badge">слайды · 16:9</div>
+      <div class="art-card art-1"><img data-art="0" src="" alt=""></div>
+      <div class="art-card art-2"><img data-art="1" src="" alt=""></div>
+      <div class="art-card art-3"><img data-art="2" src="" alt=""></div>
+    </div>
+  </section>
+
+  <section class="section" id="works">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">Портфолио</p>
+          <h2>Избранные работы</h2>
+        </div>
+        <p class="section-note">Нажмите на карточку, чтобы открыть кейс и посмотреть все слайды.</p>
+      </div>
+      <div class="filters reveal" id="filters"></div>
+      <div class="works-grid" id="worksGrid"></div>
+      <div class="works-empty" id="worksEmpty" hidden>В этой категории пока нет работ.</div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">Услуги</p>
+          <h2>С чем помогаю</h2>
+        </div>
+        <p class="section-note">Беру задачи от одного слайда до презентации под ключ. Стоимость и срок называю после короткого брифа.</p>
+      </div>
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="kicker">Обо мне</p>
+          <h2 style="font-size: clamp(32px, 4vw, 48px); margin-bottom: 22px;">Дизайн, который помогает донести мысль</h2>
+          <p class="about-text" id="aboutText"></p>
+          <div class="about-meta">
+            <span><b>Город:</b> <span id="aboutLocation"></span></span>
+            <span><b>Инструменты:</b> PowerPoint, Google Slides, Keynote, Figma</span>
+            <span><b>Форматы:</b> PPTX, PDF, Google Slides, PNG</span>
+          </div>
+        </div>
+        <div class="process reveal" id="process"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div>
+          <p class="kicker" style="color: #9db4ff;">Контакты</p>
+          <h2>Обсудим вашу презентацию?</h2>
+          <p>Расскажите о задаче — аудитория, цель, дедлайн и что уже есть. Отвечу в течение дня и предложу, с чего начать.</p>
+          <div class="contact-buttons">
+            <a class="btn btn-accent" id="contactTelegramBtn" href="#" target="_blank" rel="noopener">Написать в Telegram</a>
+            <a class="btn btn-outline-light" id="contactEmailBtn" href="#">Отправить письмо</a>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <div class="contact-row">
+            <div><small>Telegram</small><a id="contactTelegramText" href="#" target="_blank" rel="noopener"></a></div>
+            <button class="copy-btn" data-copy="telegram">Копировать</button>
+          </div>
+          <div class="contact-row">
+            <div><small>E-mail</small><a id="contactEmailText" href="#"></a></div>
+            <button class="copy-btn" data-copy="email">Копировать</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span id="footerName"></span>
+    <span>Портфолио дизайнера презентаций</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Просмотр работы">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle"></h3>
+        <div class="work-meta"><span id="modalCategory"></span><span class="sep"></span><span id="modalYear"></span><span class="sep"></span><span id="modalCount"></span></div>
+      </div>
+      <button class="modal-close" data-close aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-stage">
+      <img id="modalImage" src="" alt="">
+      <button class="nav-arrow prev" id="modalPrev" aria-label="Предыдущий слайд">‹</button>
+      <button class="nav-arrow next" id="modalNext" aria-label="Следующий слайд">›</button>
+    </div>
+    <div class="modal-thumbs" id="modalThumbs"></div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="case-grid" id="modalCase" hidden></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/works.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

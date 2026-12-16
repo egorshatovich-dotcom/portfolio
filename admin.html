@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админка портфолио</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="admin-header">
+    <div>
+      <h1>Админка портфолио</h1>
+      <p class="sub">Здесь вы добавляете свои работы и меняете данные профиля. Заказчики видят результат на главной странице.</p>
+    </div>
+    <a class="btn btn-dark btn-small" href="index.html" target="_blank" rel="noopener">Открыть сайт →</a>
+  </header>
+
+  <div class="warning" id="serverWarning" hidden>
+    Страница открыта как файл (<code>file://</code>), поэтому загрузка не сохранится. Запустите сайт через PHP-сервер
+    (например, <code>php -S 127.0.0.1:8080</code> в папке <code>portfolio</code>) и откройте <code>http://127.0.0.1:8080/admin.html</code>.
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="add">+ Добавить работу</button>
+    <button class="tab" data-tab="works">Мои работы (<span id="worksCount">0</span>)</button>
+    <button class="tab" data-tab="profile">Профиль и контакты</button>
+  </nav>
+
+  <!-- ДОБАВИТЬ РАБОТУ -->
+  <section class="panel" id="panel-add">
+    <h2>Новая работа</h2>
+    <p class="hint">Загрузите одно или несколько изображений слайдов (JPG, PNG, WebP, GIF до 15 МБ). Первое изображение станет обложкой карточки. Порядок слайдов можно менять стрелками.</p>
+    <form id="addForm" novalidate>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="fTitle">Название работы *</label>
+          <input type="text" id="fTitle" name="title" maxlength="160" required placeholder="Например: Питч-дек для компании «Ромашка»">
+        </div>
+        <div class="field">
+          <label for="fCategory">Категория</label>
+          <select id="fCategory" name="category">
+            <option value="business">Бизнес и стартапы</option>
+            <option value="product">Продукт</option>
+            <option value="study">Учёба и защита</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fYear">Год</label>
+          <input type="text" id="fYear" name="year" maxlength="10" placeholder="2026">
+        </div>
+        <div class="field full">
+          <label for="fTags">Теги через запятую</label>
+          <input type="text" id="fTags" name="tags" maxlength="200" placeholder="Питч-дек, Инвестиции, IT">
+        </div>
+        <div class="field full">
+          <label for="fDesc">Описание</label>
+          <textarea id="fDesc" name="description" maxlength="1200" placeholder="Задача, что сделали, результат — 2–3 предложения."></textarea>
+        </div>
+        <div class="field full">
+          <label for="fTask">Задача <span class="opt">(необязательно — блок кейса в карточке)</span></label>
+          <input type="text" id="fTask" name="task" maxlength="300" placeholder="Что нужно было сделать и в каких вводных.">
+        </div>
+        <div class="field full">
+          <label for="fSolution">Решение</label>
+          <input type="text" id="fSolution" name="solution" maxlength="300" placeholder="Что именно вы сделали: структура, стиль, подача.">
+        </div>
+        <div class="field full">
+          <label for="fResult">Результат</label>
+          <input type="text" id="fResult" name="result" maxlength="300" placeholder="Что получил заказчик: слайды, форматы, эффект.">
+        </div>
+        <div class="field full">
+          <label>Слайды *</label>
+          <label class="dropzone" id="dropzone" for="slideInput">
+            <strong>Перетащите изображения сюда</strong> или нажмите, чтобы выбрать файлы<br>
+            <small>Можно сразу несколько. Первое станет обложкой.</small>
+            <input type="file" id="slideInput" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+          </label>
+          <div class="slide-previews" id="slidePreviews"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn btn-accent" id="publishBtn">Опубликовать работу</button>
+        <span class="status" id="addStatus"></span>
+      </div>
+    </form>
+  </section>
+
+  <!-- СПИСОК РАБОТ -->
+  <section class="panel" id="panel-works" hidden>
+    <h2>Работы в портфолио</h2>
+    <p class="hint">Удаление убирает работу с сайта безвозвратно — вместе с загруженными файлами слайдов.</p>
+    <div class="works-list" id="worksList"></div>
+    <p class="empty-note" id="worksEmptyNote" hidden>Пока нет ни одной работы — добавьте первую на вкладке «Добавить работу».</p>
+  </section>
+
+  <!-- ПРОФИЛЬ -->
+  <section class="panel" id="panel-profile" hidden>
+    <h2>Профиль и контакты</h2>
+    <p class="hint">Эти данные показываются на главной странице: имя, роль, о себе, контакты и цифры.</p>
+    <form id="profileForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="pName">Имя или ник</label>
+          <input type="text" id="pName" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="pRole">Роль (чем занимаетесь)</label>
+          <input type="text" id="pRole" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="pTelegram">Telegram</label>
+          <input type="text" id="pTelegram" maxlength="60" placeholder="@username">
+        </div>
+        <div class="field">
+          <label for="pEmail">E-mail</label>
+          <input type="email" id="pEmail" maxlength="80" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="pLocation">Город / формат работы</label>
+          <input type="text" id="pLocation" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="pBadge">Плашка над заголовком</label>
+          <input type="text" id="pBadge" maxlength="60" disabled title="Меняется вручную в js/config.js">
+        </div>
+        <div class="field full">
+          <label for="pTagline">Короткое описание (под заголовком)</label>
+          <textarea id="pTagline" maxlength="300"></textarea>
+        </div>
+        <div class="field full">
+          <label for="pAbout">Обо мне</label>
+          <textarea id="pAbout" maxlength="1200" style="min-height:130px"></textarea>
+          <small>Можно вставить {name} — подставится имя из поля выше.</small>
+        </div>
+        <div class="field full">
+          <label>Цифры в шапке (4 блока)</label>
+          <div class="stats-row stats-head"><span>Значение</span><span>Подпись</span></div>
+          <div class="stats-edit" id="statsEdit"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn btn-accent" id="saveProfileBtn">Сохранить профиль</button>
+        <span class="status" id="profileStatus"></span>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/works.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
